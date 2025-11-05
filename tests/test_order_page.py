@@ -2,6 +2,7 @@ import allure
 from pages.main_page import MainPageAction
 from pages.order_page import OrderPageAction
 from pages.login_page import LoginPageAction
+import data
 
 @allure.feature('Функциональность раздела «Лента заказов»')
 @allure.story ('Проверка функциональности счетчиков «Выполнено за всё время» и «Выполнено за сегодня», а также номера заказа в разделе «В работе»')
@@ -16,8 +17,8 @@ class TestCheckOrderPage:
 
         with allure.step('Авторизовываемся: Нажимаем кнопку "Войти в аккаунт", вводим email, пароль и кликаем кнопку "Войти"'):
             main_page.click_button_entrance_account()
-            login_page.fill_email()
-            login_page.fill_password()
+            login_page.fill_email(data.Credantial.email)
+            login_page.fill_password(data.Credantial.password)
             login_page.click_button_entrance_in_login_page()
 
         with allure.step('Перетаскиваем ингредиент "Краторная булка N-200i" в корзину'):
@@ -57,8 +58,8 @@ class TestCheckOrderPage:
 
         with allure.step('Авторизовываемся: Нажимаем кнопку "Войти в аккаунт", вводим email, пароль и кликаем кнопку "Войти"'):
             main_page.click_button_entrance_account()
-            login_page.fill_email()
-            login_page.fill_password()
+            login_page.fill_email(data.Credantial.email)
+            login_page.fill_password(data.Credantial.password)
             login_page.click_button_entrance_in_login_page()
 
         with allure.step('Кликаем на кнопку "Лента заказов"'):
@@ -100,8 +101,6 @@ class TestCheckOrderPage:
         with allure.step('Проверяем, что изначальное количество выполенных заказов "за сегодня" увеличилось на одну единицу'):
             assert excepted_order_for_today == last_order_for_today + 1
 
-
-
     @allure.title('Проверка, что при после оформления заказа его номер появляется в разделе «В работе»')
     def test_order_in_process(self, driver):
         main_page = MainPageAction(driver)
@@ -110,8 +109,8 @@ class TestCheckOrderPage:
 
         with allure.step('Авторизовываемся: Нажимаем кнопку "Войти в аккаунт", вводим email, пароль и кликаем кнопку "Войти"'):
             main_page.click_button_entrance_account()
-            login_page.fill_email()
-            login_page.fill_password()
+            login_page.fill_email(data.Credantial.email)
+            login_page.fill_password(data.Credantial.password)
             login_page.click_button_entrance_in_login_page()
 
         with allure.step('Перетаскиваем ингредиент "Краторная булка N-200i" в корзину'):

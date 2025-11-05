@@ -1,6 +1,5 @@
 import allure
 
-import data
 import locators
 from locators.login_page_locators import LoginPageLocators
 from pages.base_page import BaseAction
@@ -12,11 +11,11 @@ class LoginPageAction(BaseAction):
             self.click_element(locator.button_entrance_in_login_page)
 
     with allure.step ('Заполняем поле "email"'):
-        def fill_email(self):
+        def fill_email(self, email):
             locator = locators.login_page_locators.LoginPageLocators
-            self.fill_field(locator.field_email, data.Credantial.email)
+            self.fill_field(locator.field_email, email)
 
     with allure.step ('Заполняем поле "password"'):
-        def fill_password(self):
+        def fill_password(self, password):
             locator = locators.login_page_locators.LoginPageLocators
-            self.fill_field(locator.field_password, data.Credantial.password)
+            self.fill_field(locator.field_password, password)
